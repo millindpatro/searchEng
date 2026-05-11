@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Search Engine</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Search Engine</h1>
+
+    <form method="POST" class="search-box">
+        <input type="text" name="query" placeholder="Search the web" required>
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="results">
+        {% for url, score in results %}
+            <div class="result-item">
+                <a href="{{ url }}" target="_blank">{{ url }}</a>
+                <p>Relevance score: {{ score }}</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>
